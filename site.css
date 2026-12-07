@@ -1,0 +1,106 @@
+/* Put your font files in a "fonts" folder (see names below) */
+@font-face {
+  font-family: "Monument Extended";
+  src: url("fonts/MonumentExtended-Ultrabold.woff2") format("woff2"),
+       url("fonts/MonumentExtended-Ultrabold.otf") format("opentype");
+  font-weight: 800;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --s: 1; --pink: #E74D9F; --m: 12px;
+  --text-dx: -150px;   /* move title, paragraph and button together */ }   /* --m = size of Monument titles in boxes */
+html { overflow-x: auto; }
+html::-webkit-scrollbar:horizontal { height: 0; }
+
+/* Same grainy background on every page (and what gets blurred behind the pop-up) */
+body {
+  font-family: Helvetica, Arial, sans-serif;
+  background-color: #cecede;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.35), transparent 55%),
+    linear-gradient(160deg, #d6d6e6 0%, #cecede 50%, #c2c2d4 100%);
+  background-attachment: fixed;
+}
+
+.abs { position: absolute; }
+.mono { font-family: "Monument Extended", "Arial Black", Helvetica, sans-serif; font-weight: 800; font-size: var(--m); }
+
+/* ---------- HOME ---------- */
+.home { overflow: hidden; height: 100vh; }
+.hstage { position: absolute; left: 0; top: 0; width: 1440px; height: 1024px; transform-origin: top left; }
+/* home.png: covers the whole screen, centered, so it reaches every edge */
+.hero { position: fixed; left: 0; top: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; transform: none; }
+.h-title { position: absolute; left: calc(233px + var(--text-dx)); top: 200px; width: 726px; height: 391px;
+  font: 800 150px/125px "Monument Extended", "Arial Black", sans-serif; color: var(--pink); }
+.h-text { position: absolute; left: calc(261px + var(--text-dx)); top: 612px; width: 669px; min-height: 69px;   /* between the title and the button */
+  font: 400 20px/1.2 Helvetica, Arial, sans-serif; color: var(--pink); }
+.h-btn { position: absolute; left: calc(252px + var(--text-dx)); top: 732px; width: 604px; height: 75px; border-radius: 10px;
+  background: var(--pink); color: #fff; text-decoration: none; display: flex; align-items: center; justify-content: center;
+  font: 800 40px "Monument Extended", "Arial Black", sans-serif; transition: transform .15s; }
+.h-btn:hover { transform: translateY(-2px); }
+
+/* ---------- GALLERY ---------- */
+.page { position: relative; width: 100%; height: calc(10000px * var(--s)); overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1440px; height: 10000px; transform-origin: top left; transform: scale(var(--s)); }
+
+.logo { position: fixed; left: 24px; top: 16px; width: 110px; z-index: 6; }
+.logo img { width: 100%; display: block; }
+
+#side { position: fixed; left: 18px; top: 112px; z-index: 6; display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 124px); overflow-y: auto; }
+#side button { width: 34px; height: 34px; border: 0; border-radius: 10px; cursor: pointer; font: 700 13px Helvetica, Arial, sans-serif;
+  background: rgba(255,255,255,.75); color: #222; }
+#side button:hover, #side button.on { background: var(--pink); color: #fff; }
+
+.tag { position: absolute; background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  text-align: left; font-size: 14px; line-height: 1.2; color: #000; }
+.dito { position: absolute; background: none; border: 0; padding: 0; cursor: pointer; transition: transform .2s; }
+.dito img { display: block; }
+.dito:hover { transform: scale(1.07); }
+.dito:focus-visible, #side button:focus-visible, .back:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+/* ---------- DETAIL (pop-up on the same page) ---------- */
+#ov { position: fixed; inset: 0; z-index: 10; background: rgba(206,206,222,.5); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+#ov.open { opacity: 1; visibility: visible; }
+#pop { position: absolute; left: 0; top: 0; width: 1440px; height: 1024px; transform-origin: top left; }
+
+.facts { position: absolute; font: 400 20px/1.2 Helvetica, Arial, sans-serif; color: #000; }
+.facts p + p { margin-top: 18px; }
+.facts b { font-weight: 700; }
+.wbox { position: absolute; background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  text-align: left; font: 400 14px/1.2 Helvetica, Arial, sans-serif; color: #000; }
+.back { position: absolute; left: 40px; top: 930px; width: 64px; height: 48px; background: none; border: 0; cursor: pointer;
+  filter: drop-shadow(0 1px 3px rgba(0,0,0,.45)); }
+
+.rec { position: absolute; }
+.rec > img { display: block; animation: rot 6s linear infinite; }
+.orb { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.orbit { position: absolute; left: 0; top: 0; animation: rot var(--d) linear infinite; animation-delay: var(--dl); }
+.note { position: absolute; transform: translate(-50%, -50%) translateX(var(--r)); animation: up var(--d) linear infinite; animation-delay: var(--dl); }
+.g { display: inline-block; line-height: 1; animation: pulse 2.6s ease-in-out infinite alternate; animation-delay: var(--dl); }
+
+@keyframes rot { to { transform: rotate(360deg); } }
+@keyframes up { from { transform: translate(-50%,-50%) translateX(var(--r)) rotate(0); } to { transform: translate(-50%,-50%) translateX(var(--r)) rotate(-360deg); } }
+@keyframes pulse { from { transform: scale(.55); } to { transform: scale(1.5); } }
+
+@media (prefers-reduced-motion: reduce) { .rec > img, .orbit, .note, .g { animation: none; } #ov, .dito { transition: none; } }
+
+/* ---------- Draggable items ---------- */
+.grp { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.grp .photo { cursor: grab; }
+.grp.dragging .photo { cursor: grabbing; }
+.grp.dragging { filter: drop-shadow(0 14px 22px rgba(0,0,0,.25)); }
+.page { cursor: grab; }
+.page.panning { cursor: grabbing; }
+img { -webkit-user-drag: none; user-select: none; }
+
+/* shown when an image file name does not match */
+img.missing { width: 260px; height: 150px; border: 3px dashed var(--pink); background: rgba(255,255,255,.7);
+  color: var(--pink); font: 700 14px Helvetica, Arial, sans-serif; padding: 10px; text-align: center; }
+
+/* hint */
+.hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; padding: 8px 16px; border-radius: 10px;
+  background: rgba(255,255,255,.85); font: 400 13px Helvetica, Arial, sans-serif; color: #222; transition: opacity .6s; }
+.hint.gone { opacity: 0; pointer-events: none; }

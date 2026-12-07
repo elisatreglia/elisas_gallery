@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cities of the World · Gallery</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body data-page="gallery">
+
+  <!-- Logo: stays while you scroll, goes back home -->
+  <a class="logo" href="index.html" aria-label="Back to home"><img src="camera.png" alt=""></a>
+
+  <!-- Sidebar: jump to any of the 10 items -->
+  <nav id="side" aria-label="Jump to an item"></nav>
+
+  <!-- Scrolling gallery (built by site.js) -->
+  <div class="page"><div id="stage"></div></div>
+
+  <!-- Item detail: opens on the same page, background blurred -->
+  <div id="ov" aria-hidden="true"><div id="pop" role="dialog" aria-modal="true"></div></div>
+
+  <script src="site.js"></script>
+</body>
+</html>
